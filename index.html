@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+
+      /* 🌑 Dark overlay + background photo */
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("us.JPG") no-repeat center center / cover;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+  background: rgba(255, 255, 255, 0.25); /* transparency */
+  backdrop-filter: blur(12px);          /* blur behind the card */
+  -webkit-backdrop-filter: blur(16px);  /* Safari support */
+
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 360px;
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease;
+}
+
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      color: #222;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart, .rose {
+      position: fixed;
+      bottom: -10px;
+      animation: float 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ❤️ Valentine Screen -->
+<div class="card" id="valentine">
+  <h1>Hey My Motttuuuu ❤️</h1>
+  <p>
+    With you, even the simplest moments feel special.
+    You are my smile, my comfort, my everything.
+  </p>
+  <p>
+    So today, I want to ask you something straight from my heart…
+  </p>
+  <button onclick="goToRoseDay()">मेरा खसम बनेगा के?? 💖</button>
+</div>
+
+<!-- 🌹 Rose Day Screen -->
+<div class="card hidden" id="roseday">
+  <h1>Happy Rose Day 🌹</h1>
+  <p>
+    This rose is a symbol of my love, my trust,
+    and all the beautiful moments still waiting for us.
+  </p>
+  <p>
+    No matter what, my heart will always choose you 💕
+  </p>
+  <button onclick="releaseRoses()">This rose is for you 🌹</button>
+</div>
+
+<script>
+  function goToRoseDay() {
+    const music = document.getElementById("bgMusic");
+
+    /* 🎵 START MUSIC FROM SPECIFIC TIME (seconds) */
+    music.currentTime = 30; // ← change this (e.g. 10, 45, 60)
+    music.play();
+
+    document.getElementById("valentine").classList.add("hidden");
+    document.getElementById("roseday").classList.remove("hidden");
+
+    for (let i = 0; i < 20; i++) {
+      createHeart();
+    }
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+
+  function releaseRoses() {
+    for (let i = 0; i < 25; i++) {
+      const rose = document.createElement("div");
+      rose.className = "rose";
+      rose.innerHTML = "🌹";
+      rose.style.left = Math.random() * 100 + "vw";
+      rose.style.fontSize = Math.random() * 20 + 18 + "px";
+      document.body.appendChild(rose);
+      setTimeout(() => rose.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
